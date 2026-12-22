@@ -1,0 +1,36 @@
+name: backend
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: terratio-db
+    environment:
+      POSTGRES_USER: terratio
+      POSTGRES_PASSWORD: terratio_dev
+      POSTGRES_DB: terratio
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terratio -d terratio"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./backend
+    container_name: terratio-api
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://terratio:terratio_dev@postgres:5432/terratio
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+volumes:
+  postgres_data:
