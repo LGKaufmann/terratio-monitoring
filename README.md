@@ -15,7 +15,7 @@ bun run build
 bun run start --hostname 0.0.0.0
 ```
 
-Abrí `http://localhost:3000` en la Mac. Para cambios de código usá `bun run dev`. Probá la instalación y la reapertura offline con `build` y `start`.
+Abrí `http://localhost:3000`. Para cambios de código usá `bun run dev`. Probá la instalación y la reapertura offline con `build` y `start`.
 
 Compose levanta Express y PostgreSQL. Al abrir, el backend aplica las migraciones de Umzug y carga los cinco lotes iniciales si faltan. El volumen `postgres_data` persiste la base y `backend/uploads` guarda las fotos. Podés pausar los servicios con `docker compose stop` y retomarlos con `docker compose up -d`. Para conservar la base, mantené el volumen existente.
 
