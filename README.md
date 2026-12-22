@@ -21,9 +21,9 @@ Compose levanta Express y PostgreSQL. Al abrir, el backend aplica las migracione
 
 ## Acceso desde el celular
 
-Conectá la Mac y el celular a la misma red. Abrí `http://IP_DE_LA_MAC:3000` para comprobar acceso y probar la simulación. El navegador usa rutas relativas `/api/…`. Next.js reenvía las solicitudes a Express desde la Mac, por defecto a `http://127.0.0.1:3001`. Si Express está en otro destino, copiá `frontend/.env.example` a `frontend/.env.local`, configurá `API_ORIGIN` y volvé a compilar. Los lotes, los envíos, el historial y las fotos pasan por el mismo origen.
+Conectá la pc y el celular a la misma red. Abrí `http://IP_DE_LA_MAC:3000` para comprobar acceso y probar la simulación. El navegador usa rutas relativas `/api/…`. Next.js reenvía las solicitudes a Express desde la pc, por defecto a `http://127.0.0.1:3001`. Si Express está en otro destino, copiá `frontend/.env.example` a `frontend/.env.local`, configurá `API_ORIGIN` y volvé a compilar. Los lotes, los envíos, el historial y las fotos pasan por el mismo origen.
 
-Para el GPS real y la instalación offline en un celular, usá HTTPS con un certificado que ese dispositivo confíe. En una red local, podés instalar Caddy en la Mac y apuntarlo al frontend. Reemplazá la IP por la de tu Mac. [HTTPS local con Caddy](https://caddyserver.com/docs/automatic-https#local-https) · [Comando de proxy de Caddy](https://caddyserver.com/docs/command-line#caddy-reverse-proxy)
+Para el GPS real y la instalación offline en un celular, usá HTTPS con un certificado que ese dispositivo confíe. En una red local, podés instalar Caddy en Mac y apuntarlo al frontend. Reemplazá la IP por la de tu Mac. [HTTPS local con Caddy](https://caddyserver.com/docs/automatic-https#local-https) · [Comando de proxy de Caddy](https://caddyserver.com/docs/command-line#caddy-reverse-proxy)
 
 ```bash
 caddy reverse-proxy --from https://192.168.1.20:8443 --to http://127.0.0.1:3000 --internal-certs
