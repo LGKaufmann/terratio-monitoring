@@ -2,8 +2,6 @@
 
 PWA para registrar monitoreos de plagas en lotes, con GPS, guardado local y sincronización al recuperar la conexión. Los cinco lotes iniciales corresponden a Charata, Chaco.
 
-**Horas reales dedicadas** · _Pendiente de completar por Lautaro._
-
 ## Instalación
 
 Necesitás Docker con Compose, Node.js 22 LTS o posterior y Bun. Desde la raíz del repositorio:
